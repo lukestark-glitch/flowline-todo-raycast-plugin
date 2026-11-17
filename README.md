@@ -10,6 +10,7 @@ To-dos fürs Studium direkt aus [Raycast](https://raycast.com) notieren, ansehen
 | **To-do hinzufügen** | Formular mit Fach (vorausgewählt), Deadline, Dauer und Notizen. |
 | **To-dos anzeigen** | Offene To-dos in der Reihenfolge, in der du anfangen musst. Enter hakt ab (mit Rückgängig), ⌘E ändert das Fach. |
 | **To-do-Inbox** | Noch nicht einsortierte To-dos; Enter öffnet das Formular zum Einsortieren. |
+| **Dokument öffnen** | Öffnet eine PDF aus einem Lernplan-To-do. Gedacht für den Link „In Raycast öffnen“ an den Dokumenten in Flowline (der Browser darf keine Dateien auf dem Rechner öffnen). Öffnet nur vorhandene PDF-Dateien mit vollständigem Pfad. |
 
 Schnell-Syntax am Ende des Titels: `#mat1` Fach, `#d90` Dauer in Minuten, `#Tfr` Deadline (Freitag), `#Übungsblatt` Art. Beispiel: `Blatt 4 abgeben #mat1 #d90 #Tfr`.
 

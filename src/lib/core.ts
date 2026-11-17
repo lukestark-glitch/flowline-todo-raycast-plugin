@@ -295,3 +295,14 @@ export function estimateOptions(current: number | null): number[] {
   if (current === null || ESTIMATE_PRESETS.includes(current)) return ESTIMATE_PRESETS;
   return [...ESTIMATE_PRESETS, current].sort((a, b) => a - b);
 }
+
+// „Dokument öffnen“ (Lernplan-Import in Flowline, Teil 15): Der Link in der App übergibt den
+// vollständigen Pfad einer PDF. Weil jede Webseite einen raycast://-Link auslösen kann, öffnet der
+// Befehl nur absolute Pfade auf eine .pdf, keine Programme, Skripte oder Ordner.
+export function documentPathError(path: string): string | null {
+  if (path.trim() === "") return "Kein Pfad";
+  if (path.includes("\0")) return "Ungültiger Pfad";
+  if (!path.startsWith("/")) return "Pfad muss vollständig sein (mit / am Anfang)";
+  if (!/\.pdf$/i.test(path)) return "Öffnet nur PDF-Dateien";
+  return null;
+}

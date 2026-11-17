@@ -10,6 +10,7 @@ import {
   estimateOptions,
   initialDeadlineChoice,
   describeError,
+  documentPathError,
   formatMinutes,
   formatWhen,
   normalizeBaseUrl,
@@ -290,4 +291,13 @@ test("normalizeBaseUrl: ohne Schrägstrich und ohne /api am Ende", () => {
     assert.equal(normalizeBaseUrl(url), base);
   }
   assert.equal(normalizeBaseUrl("http://localhost:8000"), "http://localhost:8000");
+});
+
+test("documentPathError: nur absolute Pfade auf PDF-Dateien", () => {
+  assert.equal(documentPathError("/Users/x/Mobile Documents/Mathe 1/PDF/Skript.PDF"), null);
+  assert.equal(documentPathError(""), "Kein Pfad");
+  assert.equal(documentPathError("PDF/Skript.pdf"), "Pfad muss vollständig sein (mit / am Anfang)");
+  assert.equal(documentPathError("/Applications/Terminal.app"), "Öffnet nur PDF-Dateien");
+  assert.equal(documentPathError("/tmp/run.command"), "Öffnet nur PDF-Dateien");
+  assert.equal(documentPathError("/tmp/a\0.pdf"), "Ungültiger Pfad");
 });

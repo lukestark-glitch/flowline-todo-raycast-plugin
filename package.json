@@ -83,6 +83,29 @@
         "inbox",
         "einsortieren"
       ]
+    },
+    {
+      "name": "open-document",
+      "title": "Dokument öffnen",
+      "subtitle": "Flowline ToDo",
+      "description": "Öffnet eine PDF aus einem Lernplan-To-do. Gedacht für den Link „In Raycast öffnen“ in Flowline; öffnet nur vorhandene PDF-Dateien mit vollständigem Pfad.",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "path",
+          "placeholder": "/Users/…/Skript.pdf",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "keywords": [
+        "pdf",
+        "dokument",
+        "document",
+        "lernplan",
+        "skript",
+        "open"
+      ]
     }
   ],
   "preferences": [
