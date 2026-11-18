@@ -11,6 +11,7 @@ import {
   normalizeBaseUrl,
   type Me,
   type Course,
+  type CurrentDocuments,
   type Suggestion,
   type Task,
   type TaskCreate,
@@ -74,6 +75,11 @@ export function listInbox(): Promise<Task[]> {
 
 export function listCourses(): Promise<Course[]> {
   return request<Course[]>("/api/courses");
+}
+
+/** Dokumente des To-dos, das gerade läuft (Session, sonst Timer). */
+export function getCurrentDocuments(): Promise<CurrentDocuments> {
+  return request<CurrentDocuments>("/api/current/documents");
 }
 
 export function getSuggestion(): Promise<Suggestion | null> {

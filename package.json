@@ -85,6 +85,22 @@
       ]
     },
     {
+      "name": "current-documents",
+      "title": "Aktuelle Dokumente öffnen",
+      "subtitle": "Flowline ToDo",
+      "description": "Zeigt die Dokumente des To-dos, das in Flowline gerade läuft (Session oder Timer); Enter öffnet die PDF, ⌘K Markdown, Finder und Pfad.",
+      "mode": "view",
+      "keywords": [
+        "pdf",
+        "dokument",
+        "document",
+        "lernplan",
+        "skript",
+        "aktuell",
+        "session"
+      ]
+    },
+    {
       "name": "open-document",
       "title": "Dokument öffnen",
       "subtitle": "Flowline ToDo",

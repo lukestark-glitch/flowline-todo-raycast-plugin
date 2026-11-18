@@ -11,6 +11,7 @@ import {
   initialDeadlineChoice,
   describeError,
   documentPathError,
+  fileProblem,
   formatMinutes,
   formatWhen,
   normalizeBaseUrl,
@@ -300,4 +301,15 @@ test("documentPathError: nur absolute Pfade auf PDF-Dateien", () => {
   assert.equal(documentPathError("/Applications/Terminal.app"), "Öffnet nur PDF-Dateien");
   assert.equal(documentPathError("/tmp/run.command"), "Öffnet nur PDF-Dateien");
   assert.equal(documentPathError("/tmp/a\0.pdf"), "Ungültiger Pfad");
+});
+
+test("fileProblem: fehlende Angabe, relativer Pfad, Datei fehlt", () => {
+  const here = (path: string) => path === "/Users/x/Skript.pdf";
+  assert.equal(fileProblem("/Users/x/Skript.pdf", "PDF", here), null);
+  assert.equal(fileProblem(null, "Markdown", here), "Keine Markdown-Datei angegeben");
+  assert.equal(
+    fileProblem("PDF/Skript.pdf", "PDF", here),
+    "Pfad unvollständig: Im Fach in Flowline den Ordner mit den Unterlagen eintragen",
+  );
+  assert.equal(fileProblem("/Users/x/weg.pdf", "PDF", here), "PDF nicht gefunden: /Users/x/weg.pdf");
 });

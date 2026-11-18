@@ -306,3 +306,35 @@ export function documentPathError(path: string): string | null {
   if (!/\.pdf$/i.test(path)) return "Öffnet nur PDF-Dateien";
   return null;
 }
+
+// --- Aktuelle Dokumente öffnen (GET /api/current/documents) -------------------------------------
+
+export type CurrentDocument = {
+  title: string;
+  page: number | null;
+  page_label: string | null; // „ca. S. 12“, null, wenn der Titel schon eine Seite nennt
+  pdf: string | null; // absolut, wenn im Fach der Ordner mit den Unterlagen steht
+  md: string | null;
+};
+
+export type CurrentDocuments = {
+  task_id: number | null;
+  title: string | null;
+  course: string | null;
+  documents: CurrentDocument[];
+  message: string | null; // „Gerade läuft kein To-do“
+  hint: string | null; // Pfade relativ, weil der Fachordner fehlt
+};
+
+/** Warum sich die Datei nicht öffnen lässt, oder null; exists prüft die Platte (im Test ersetzbar). */
+export function fileProblem(
+  path: string | null,
+  kind: "PDF" | "Markdown",
+  exists: (path: string) => boolean,
+): string | null {
+  if (!path) return `Keine ${kind}-Datei angegeben`;
+  if (!path.startsWith("/"))
+    return "Pfad unvollständig: Im Fach in Flowline den Ordner mit den Unterlagen eintragen";
+  if (!exists(path)) return `${kind} nicht gefunden: ${path}`;
+  return null;
+}
